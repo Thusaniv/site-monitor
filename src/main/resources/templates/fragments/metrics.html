@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- Metrics Cards Fragment -->
+    <div th:fragment="metrics" class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+        <a href="/" class="bg-slate-800 p-4 rounded-xl border border-slate-700 hover:border-slate-500 transition">
+            <span class="text-xs uppercase font-semibold text-slate-400">Total Monitored</span>
+            <p class="text-3xl font-black text-white mt-1" th:text="${totalCount}">0</p>
+        </a>
+        <a href="/?filter=HEALTHY" class="bg-slate-800 p-4 rounded-xl border border-emerald-900/50 hover:border-emerald-500 transition">
+            <span class="text-xs uppercase font-semibold text-emerald-400">🟢 Healthy (Up &amp; Logged In)</span>
+            <p class="text-3xl font-black text-emerald-400 mt-1" th:text="${healthyCount}">0</p>
+        </a>
+        <a href="/?filter=LOGIN_FAILED" class="bg-slate-800 p-4 rounded-xl border border-amber-900/50 hover:border-amber-500 transition">
+            <span class="text-xs uppercase font-semibold text-amber-400">🟡 Login Failed</span>
+            <p class="text-3xl font-black text-amber-400 mt-1" th:text="${loginFailedCount}">0</p>
+        </a>
+        <a href="/?filter=DOWN" class="bg-slate-800 p-4 rounded-xl border border-rose-900/50 hover:border-rose-500 transition">
+            <span class="text-xs uppercase font-semibold text-rose-400">🔴 Down (Needs Restart)</span>
+            <p class="text-3xl font-black text-rose-400 mt-1" th:text="${downCount}">0</p>
+        </a>
+    </div>
+</body>
+</html>
+

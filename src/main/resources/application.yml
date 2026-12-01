@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: SiteMonitor
+  threads:
+    virtual:
+      enabled: true   # Java 21 Project Loom: 100 concurrent checks in seconds with low RAM
+  thymeleaf:
+    cache: false      # Prevents HTML caching so template changes apply immediately   # Java 21 Project Loom: 100 concurrent checks in seconds with low RAM
+
+  datasource:
+    url: jdbc:sqlite:sitemonitor.db
+    driver-class-name: org.sqlite.JDBC
+
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+# Monitoring Configuration
+monitor:
+  check-interval-ms: 300000   # 5 minutes (300,000 ms)
+  timeout-seconds: 10         # Max wait time per site
+  user-agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+

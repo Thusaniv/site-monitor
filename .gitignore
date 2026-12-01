@@ -1,0 +1,29 @@
+# Maven & Build Artifacts
+target/
+.maven/
+maven.zip
+*.jar
+*.war
+*.ear
+*.exe
+*.msi
+
+# Local SQLite Database (Contains sensitive site credentials)
+*.db
+*.db-shm
+*.db-wal
+sitemonitor.db
+
+# Logs
+*.log
+logs/
+
+# IDE & OS Files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db

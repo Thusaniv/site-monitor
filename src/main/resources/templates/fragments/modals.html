@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- Modals Fragment (CSV, Add, Edit) -->
+    <div th:fragment="modals">
+        
+        <!-- CSV Upload Modal -->
+        <div id="csvModal" class="hidden bg-slate-800 p-6 rounded-xl border border-slate-700 mb-6 shadow-2xl">
+            <h2 class="text-lg font-bold text-white mb-2">Bulk Import 100 Websites from CSV</h2>
+            <p class="text-xs text-slate-400 mb-4">Upload a CSV file with columns: <code>name, url, loginUrl, username, password, expectedKeyword</code></p>
+            <form action="/import-csv" method="post" enctype="multipart/form-data" class="flex flex-col md:flex-row gap-4 items-center">
+                <input type="file" name="file" accept=".csv" required class="text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-slate-700 file:text-white hover:file:bg-slate-600">
+                <div class="flex gap-2">
+                    <button type="button" onclick="document.getElementById('csvModal').classList.add('hidden')" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm text-slate-300">Cancel</button>
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-lg text-sm font-semibold">Upload &amp; Start Checks</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add Form Modal / Drawer -->
+        <div id="addModal" class="hidden bg-slate-800 p-6 rounded-xl border border-slate-700 mb-6 shadow-2xl">
+            <h2 class="text-lg font-bold text-white mb-4">Add New Website to Monitor</h2>
+            <form action="/add" method="post" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Site Name *</label>
+                    <input type="text" name="name" required placeholder="e.g. Client Portal 1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Target Homepage URL *</label>
+                    <input type="url" name="url" required placeholder="https://example.com" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Login Page URL (if different)</label>
+                    <input type="url" name="loginUrl" placeholder="https://example.com/login" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Username / Email</label>
+                    <input type="text" name="username" placeholder="admin@domain.com" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Password</label>
+                    <input type="password" name="password" placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Expected Keyword on Login</label>
+                    <input type="text" name="expectedKeyword" placeholder="e.g. Dashboard or Logout" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                </div>
+                <div class="md:col-span-3 flex justify-end gap-2 mt-2">
+                    <button type="button" onclick="document.getElementById('addModal').classList.add('hidden')" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm text-slate-300">Cancel</button>
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded-lg text-sm font-semibold">Save &amp; Test Now</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Edit Form Modal Popup -->
+        <div id="editModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 max-w-2xl w-full shadow-2xl">
+                <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-700">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span>✏️</span> Edit Website Details
+                    </h2>
+                    <button type="button" onclick="document.getElementById('editModal').classList.add('hidden')" class="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+                </div>
+                <form id="editForm" method="post" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Site Name *</label>
+                        <input type="text" id="editName" name="name" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Target Homepage URL *</label>
+                        <input type="url" id="editUrl" name="url" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Login Page URL</label>
+                        <input type="url" id="editLoginUrl" name="loginUrl" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Username / Email</label>
+                        <input type="text" id="editUsername" name="username" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Password</label>
+                        <input type="text" id="editPassword" name="password" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Expected Keyword on Login</label>
+                        <input type="text" id="editKeyword" name="expectedKeyword" placeholder="e.g. SVG PayRoll" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div class="md:col-span-2 flex justify-end gap-2 mt-4 pt-4 border-t border-slate-700">
+                        <button type="button" onclick="document.getElementById('editModal').classList.add('hidden')" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm text-slate-300">Cancel</button>
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-lg text-sm font-semibold">Save &amp; Test Now</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Modal Helper Script -->
+        <script>
+            function openEditModal(btn) {
+                const id = btn.getAttribute('data-id');
+                const name = btn.getAttribute('data-name') || '';
+                const url = btn.getAttribute('data-url') || '';
+                const loginUrl = btn.getAttribute('data-loginurl') || '';
+                const username = btn.getAttribute('data-username') || '';
+                const password = btn.getAttribute('data-password') || '';
+                const keyword = btn.getAttribute('data-keyword') || '';
+
+                document.getElementById('editForm').action = '/update/' + id;
+                document.getElementById('editName').value = name;
+                document.getElementById('editUrl').value = url;
+                document.getElementById('editLoginUrl').value = loginUrl;
+                document.getElementById('editUsername').value = username;
+                document.getElementById('editPassword').value = password;
+                document.getElementById('editKeyword').value = keyword;
+
+                document.getElementById('editModal').classList.remove('hidden');
+            }
+        </script>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Site Health &amp; Login Monitor</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- 1. Header Bar (Title, Actions) -->
+        <div th:replace="~{fragments/header :: header}"></div>
+
+        <!-- 2. Overview Metrics Cards -->
+        <div th:replace="~{fragments/metrics :: metrics}"></div>
+
+        <!-- 3. Sites Data Table -->
+        <div th:replace="~{fragments/table :: table}"></div>
+
+        <!-- 4. Modals (Add Single Site, Edit Site, CSV Bulk Import) -->
+        <div th:replace="~{fragments/modals :: modals}"></div>
+
+    </div>
+</body>
+</html>

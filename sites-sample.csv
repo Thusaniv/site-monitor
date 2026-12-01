@@ -1,0 +1,5 @@
+name,url,loginUrl,username,password,expectedKeyword
+Production Portal,https://example.com,https://example.com/login,admin@domain.com,SecretPass123,Dashboard
+Billing Server,https://billing.example.com,https://billing.example.com/auth,admin@domain.com,BillingSecretPass,Logout
+Blog Server,https://blog.example.com,https://blog.example.com/wp-login.php,admin,WpPass999,Welcome
+
